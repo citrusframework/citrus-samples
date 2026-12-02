@@ -37,7 +37,7 @@
     <jaxb.maven.plugin.version>4.2.0</jaxb.maven.plugin.version>
     <maven.surefire.plugin.version>3.5.6</maven.surefire.plugin.version>
     <skipJaxb>true</skipJaxb>
-    <maven.compiler.plugin.version>3.14.0</maven.compiler.plugin.version>
+    <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
     <maven.source.plugin.version>3.0.1</maven.source.plugin.version>
     <maven.javadoc.plugin.version>2.10.4</maven.javadoc.plugin.version>
     <docker.maven.plugin.version>0.46.0</docker.maven.plugin.version>

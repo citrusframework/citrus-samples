@@ -9,7 +9,7 @@
 
     <properties>
         <maven.deploy.skip>true</maven.deploy.skip>
-        <!-- Quarkus 3.40 samples use 3.16.0 for Quarkus and JDK 21 compatibility. Pre-existing samples remain on 3.14.0. -->
+        <!-- Requires 3.16.0 for Quarkus 3.40 and JDK 21 compatibility, unified across all samples. -->
         <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
