@@ -12,6 +12,7 @@
     <maven.deploy.skip>true</maven.deploy.skip>
   </properties>
 
+  <!-- BOM layering note: every sample in this group imports quarkus-camel-bom for Quarkus managed Camel artifacts. Samples with a test-scope citrus-camel dependency additionally import standalone camel-bom pinned via camel.version to align plain Apache Camel transitives from Citrus 5.2 with the Quarkus Camel platform. Samples without citrus-camel rely solely on quarkus-camel-bom and omit camel-bom. -->
   <modules>
     <module>camel-aws-s3-kafka</module>
     <module>camel-cxf-soap</module>
