@@ -12,15 +12,15 @@
     <maven.deploy.skip>true</maven.deploy.skip>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <spring.version>7.0.10</spring.version>
-    <spring.ws.version>5.0.3</spring.ws.version>
-    <spring.integration.version>7.1.0</spring.integration.version>
+    <spring.version>7.1.0</spring.version>
+    <spring.ws.version>5.1.0</spring.ws.version>
+    <spring.integration.version>7.1.2</spring.integration.version>
     <activemq.artemis.version>2.57.0</activemq.artemis.version>
     <slf4j.version>2.0.20</slf4j.version>
     <log4j2.version>2.26.1</log4j2.version>
     <commons.logging.version>1.4.0</commons.logging.version>
-    <citrus.version>5.2.0</citrus.version>
-    <jetty.version>11.0.26</jetty.version>
+    <citrus.version>5.2.1</citrus.version>
+    <jetty.version>12.1.15</jetty.version>
     <saaj.version>3.0.6</saaj.version>
     <jaxb.version>4.0.9</jaxb.version>
     <jakarta.activation.api.version>2.1.4</jakarta.activation.api.version>
@@ -159,17 +159,17 @@
       </plugin>
 
       <plugin>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-maven-plugin</artifactId>
+        <groupId>org.eclipse.jetty.ee11</groupId>
+        <artifactId>jetty-ee11-maven-plugin</artifactId>
         <version>${jetty.version}</version>
         <configuration>
-          <webAppConfig>
+          <webApp>
             <!--
               Limit the list of jars jetty scans in WEB-INF/lib when looking for annotations to process
               - this will help speed up jetty startup times
             -->
             <webInfIncludeJarPattern>.*/spring-web[^/]*\.jar$|.*/spring-ws-[^/]*\.jar$</webInfIncludeJarPattern>
-          </webAppConfig>
+          </webApp>
           <httpConnector>
             <port>${server.port}</port>
             <idleTimeout>60000</idleTimeout>
@@ -444,8 +444,8 @@
       <build>
         <plugins>
           <plugin>
-            <groupId>org.eclipse.jetty</groupId>
-            <artifactId>jetty-maven-plugin</artifactId>
+            <groupId>org.eclipse.jetty.ee11</groupId>
+            <artifactId>jetty-ee11-maven-plugin</artifactId>
             <version>${jetty.version}</version>
             <executions>
               <execution>
@@ -455,7 +455,6 @@
                   <goal>start-war</goal>
                 </goals>
                 <configuration>
-                  <daemon>true</daemon>
                   <stopPort>${server.stop.port}</stopPort>
                   <stopKey>stopMe</stopKey>
                 </configuration>

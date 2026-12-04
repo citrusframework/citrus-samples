@@ -20,12 +20,9 @@
       <jaxws:properties>
         <entry key="schema-validation-enabled" value="true"/>
       </jaxws:properties>
-      <jaxws:inInterceptors>
-        <bean class="org.apache.cxf.interceptor.LoggingInInterceptor"/>
-      </jaxws:inInterceptors>
-      <jaxws:outInterceptors>
-        <bean class="org.apache.cxf.interceptor.LoggingOutInterceptor"/>
-      </jaxws:outInterceptors>
+      <jaxws:features>
+        <bean class="org.apache.cxf.ext.logging.LoggingFeature"/>
+      </jaxws:features>
     </jaxws:endpoint>
 
     <!-- JMS inbound endpoint for incoming incident requests -->
@@ -44,13 +41,8 @@
             </bean>
           </property>
         </bean>
+        <bean class="org.apache.cxf.ext.logging.LoggingFeature"/>
       </jaxws:features>
-      <jaxws:inInterceptors>
-        <bean class="org.apache.cxf.interceptor.LoggingInInterceptor"/>
-      </jaxws:inInterceptors>
-      <jaxws:outInterceptors>
-        <bean class="org.apache.cxf.interceptor.LoggingOutInterceptor"/>
-      </jaxws:outInterceptors>
     </jaxws:endpoint>
 
     <!-- Network Http client service -->
@@ -105,12 +97,9 @@
       <jaxws:properties>
         <entry key="schema-validation-enabled" value="true"/>
       </jaxws:properties>
-      <jaxws:inInterceptors>
-        <bean class="org.apache.cxf.interceptor.LoggingInInterceptor"/>
-      </jaxws:inInterceptors>
-      <jaxws:outInterceptors>
-        <bean class="org.apache.cxf.interceptor.LoggingOutInterceptor"/>
-      </jaxws:outInterceptors>
+      <jaxws:features>
+        <bean class="org.apache.cxf.ext.logging.LoggingFeature"/>
+      </jaxws:features>
     </jaxws:client>
 
     <oxm:jaxb2-marshaller id="jaxb2Marshaller">
