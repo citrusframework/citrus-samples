@@ -91,7 +91,7 @@ jobs:
           key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
           restore-keys: ${{ runner.os }}-m2
       - name: Install shared todo-app SUT
-        if: matrix.group != 'apps'
+        if: matrix.group != 'apps' && matrix.group != 'quarkus'
         run: ./mvnw --no-transfer-progress -f apps/todo-app/pom.xml install -DskipTests
       - name: Verify ${{ matrix.group }} samples
         run: ./mvnw --no-transfer-progress -f ${{ matrix.group }}/pom.xml verify -Dsystem.under.test.mode=embedded

@@ -14,7 +14,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <citrus.version>5.2.0</citrus.version>
-        <!-- Align Citrus Camel transitives with the Quarkus Camel platform. -->
+        <spring.version>7.0.10</spring.version>
+        <!-- citrus-camel in test scope brings plain Apache Camel transitives; pin them via standalone camel-bom to the Quarkus Camel platform. Modules without citrus-camel rely solely on quarkus-camel-bom and omit camel-bom. -->
         <camel.version>4.22.1</camel.version>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
@@ -30,7 +31,7 @@
             <dependency>
                 <groupId>org.springframework</groupId>
                 <artifactId>spring-framework-bom</artifactId>
-                <version>7.0.10</version>
+                <version>${spring.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
