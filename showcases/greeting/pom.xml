@@ -445,6 +445,7 @@
           <plugin>
             <groupId>org.eclipse.jetty.ee11</groupId>
             <artifactId>jetty-ee11-maven-plugin</artifactId>
+            <version>${jetty.version}</version>
             <executions>
               <execution>
                 <id>start-server</id>
