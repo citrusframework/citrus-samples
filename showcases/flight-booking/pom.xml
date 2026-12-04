@@ -12,20 +12,20 @@
     <maven.deploy.skip>true</maven.deploy.skip>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <spring.version>7.0.10</spring.version>
-    <spring.ws.version>5.0.3</spring.ws.version>
-    <spring.integration.version>7.1.0</spring.integration.version>
+    <spring.version>7.1.0</spring.version>
+    <spring.ws.version>5.1.0</spring.ws.version>
+    <spring.integration.version>7.1.2</spring.integration.version>
     <activemq.artemis.version>2.57.0</activemq.artemis.version>
     <slf4j.version>2.0.20</slf4j.version>
     <log4j2.version>2.26.1</log4j2.version>
     <commons.logging.version>1.4.0</commons.logging.version>
-    <citrus.version>5.2.0</citrus.version>
-    <hibernate.version>7.4.15.Final</hibernate.version>
+    <citrus.version>5.2.1</citrus.version>
+    <hibernate.version>7.4.17.Final</hibernate.version>
     <hsqldb.version>2.7.4</hsqldb.version>
     <commons.dbcp.version>2.14.0</commons.dbcp.version>
     <jetty.version>11.0.26</jetty.version>
     <jackson.version>3.2.4</jackson.version>
-    <jackson.annotations.version>2.22</jackson.annotations.version>
+    <jackson.annotations.version>2.23</jackson.annotations.version>
     <saaj.version>3.0.6</saaj.version>
     <jaxb.version>4.0.9</jaxb.version>
     <jakarta.activation.api.version>2.1.4</jakarta.activation.api.version>

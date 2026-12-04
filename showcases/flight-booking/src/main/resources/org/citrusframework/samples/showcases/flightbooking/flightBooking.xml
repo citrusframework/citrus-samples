@@ -42,7 +42,16 @@
     <constructor-arg value="citrus" />
   </bean>
 
-  <jms:message-driven-channel-adapter id="bookingIn" destination-name="Travel.Agency.Request.Queue" channel="bookingsXML" connection-factory="jmsConnectionFactory"/>
+  <bean id="bookingJmsHeaderMapper" class="org.springframework.integration.jms.DefaultJmsHeaderMapper">
+    <constructor-arg>
+      <list>
+        <value>contentType</value>
+        <value>bookingCorrelationId</value>
+      </list>
+    </constructor-arg>
+  </bean>
+
+  <jms:message-driven-channel-adapter id="bookingIn" destination-name="Travel.Agency.Request.Queue" channel="bookingsXML" connection-factory="jmsConnectionFactory" header-mapper="bookingJmsHeaderMapper"/>
 
   <int:channel id="bookingsXML"/>
   <int:transformer input-channel="bookingsXML" ref="unmarshallingTransformer" output-channel="bookings"/>

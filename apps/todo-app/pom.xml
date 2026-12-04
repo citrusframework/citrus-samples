@@ -10,14 +10,14 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <spring.version>7.0.10</spring.version>
-    <spring.boot.version>4.1.2</spring.boot.version>
-    <spring.kafka.version>4.1.2</spring.kafka.version>
-    <springdoc.openapi.version>3.2.0</springdoc.openapi.version>
+    <spring.version>7.1.0</spring.version>
+    <spring.boot.version>4.2.0</spring.boot.version>
+    <spring.kafka.version>4.2.0</spring.kafka.version>
+    <springdoc.openapi.version>3.2.1</springdoc.openapi.version>
     <activemq.artemis.version>2.57.0</activemq.artemis.version>
     <angus-activation.version>2.0.3</angus-activation.version>
     <angus-mail.version>2.0.5</angus-mail.version>
-    <citrus.version>5.2.0</citrus.version>
+    <citrus.version>5.2.1</citrus.version>
     <maven.deploy.skip>true</maven.deploy.skip>
     <slf4j.version>2.0.20</slf4j.version>
     <log4j2.version>2.26.1</log4j2.version>
@@ -34,7 +34,7 @@
     <wsdl4j.version>1.6.3</wsdl4j.version>
     <xerces.version>2.12.2</xerces.version>
 
-    <jaxb.maven.plugin.version>4.2.0</jaxb.maven.plugin.version>
+    <jaxb.maven.plugin.version>4.3.0</jaxb.maven.plugin.version>
     <maven.surefire.plugin.version>3.5.6</maven.surefire.plugin.version>
     <skipJaxb>true</skipJaxb>
     <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
