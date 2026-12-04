@@ -13,8 +13,8 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <citrus.version>5.2.0</citrus.version>
-        <spring.version>7.0.10</spring.version>
+        <citrus.version>5.2.1</citrus.version>
+        <spring.version>7.1.0</spring.version>
         <!-- citrus-camel in test scope brings plain Apache Camel transitives; pin them via standalone camel-bom to the Quarkus Camel platform. Modules without citrus-camel rely solely on quarkus-camel-bom and omit camel-bom. -->
         <camel.version>4.22.1</camel.version>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
