@@ -28,7 +28,7 @@
     <log4j2.version>2.26.1</log4j2.version>
     <commons.logging.version>1.4.0</commons.logging.version>
     <citrus.version>5.2.1</citrus.version>
-    <jetty.version>11.0.26</jetty.version>
+    <jetty.version>12.1.15</jetty.version>
     <jackson.version>3.2.4</jackson.version>
     <jackson.annotations.version>2.23</jackson.annotations.version>
     <jakarta.servlet-api.version>6.1.0</jakarta.servlet-api.version>
@@ -149,17 +149,17 @@
         </plugin>
 
         <plugin>
-          <groupId>org.eclipse.jetty</groupId>
-          <artifactId>jetty-maven-plugin</artifactId>
+          <groupId>org.eclipse.jetty.ee11</groupId>
+          <artifactId>jetty-ee11-maven-plugin</artifactId>
           <version>${jetty.version}</version>
           <configuration>
-            <webAppConfig>
+            <webApp>
               <!--
                 Limit the list of jars jetty scans in WEB-INF/lib when looking for annotations to process
                 - this will help speed up jetty startup times
               -->
               <webInfIncludeJarPattern>.*/spring-web[^/]*\.jar$|.*/spring-ws-[^/]*\.jar$</webInfIncludeJarPattern>
-            </webAppConfig>
+            </webApp>
             <httpConnector>
               <port>${server.port}</port>
               <idleTimeout>60000</idleTimeout>
@@ -181,7 +181,6 @@
                 <value />
               </systemProperty>
             </systemProperties>
-            <daemon>false</daemon>
             <reload>manual</reload>
           </configuration>
         </plugin>
@@ -477,8 +476,8 @@
       <build>
         <plugins>
           <plugin>
-            <groupId>org.eclipse.jetty</groupId>
-            <artifactId>jetty-maven-plugin</artifactId>
+            <groupId>org.eclipse.jetty.ee11</groupId>
+            <artifactId>jetty-ee11-maven-plugin</artifactId>
             <version>${jetty.version}</version>
             <executions>
               <execution>
@@ -488,7 +487,6 @@
                   <goal>start-war</goal>
                 </goals>
                 <configuration>
-                  <daemon>true</daemon>
                   <stopPort>${server.stop.port}</stopPort>
                   <stopKey>stopMe</stopKey>
                   <skip>${jetty.embedded.disabled}</skip>
