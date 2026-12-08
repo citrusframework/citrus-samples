@@ -25,27 +25,19 @@
   </Set>
 
   <Set name="handler">
-    <New class="org.eclipse.jetty.server.handler.HandlerCollection">
+    <New class="org.eclipse.jetty.server.handler.ContextHandlerCollection">
       <Arg>
-        <Array type="org.eclipse.jetty.server.Handler">
+        <Array type="org.eclipse.jetty.server.handler.ContextHandler">
           <Item>
-            <New class="org.eclipse.jetty.server.handler.ContextHandlerCollection">
-              <Arg>
-                <Array type="org.eclipse.jetty.server.handler.ContextHandler">
-                  <Item>
-                    <New class="org.eclipse.jetty.maven.plugin.MavenWebAppContext">
-                      <Set name="contextPath">/web</Set>
-                      <Set name="war">${settings.localRepository}/org/citrusframework/samples/citrus-bakery-web/${project.version}/citrus-bakery-web-${project.version}.war</Set>
-                    </New>
-                  </Item>
-                  <Item>
-                    <New class="org.eclipse.jetty.maven.plugin.MavenWebAppContext">
-                      <Set name="contextPath">/</Set>
-                      <Set name="war">${settings.localRepository}/org/citrusframework/samples/citrus-bakery-report/${project.version}/citrus-bakery-report-${project.version}.war</Set>
-                    </New>
-                  </Item>
-                </Array>
-              </Arg>
+            <New class="org.eclipse.jetty.ee11.maven.plugin.MavenWebAppContext">
+              <Set name="contextPath">/web</Set>
+              <Set name="war">${settings.localRepository}/org/citrusframework/samples/citrus-bakery-web/${project.version}/citrus-bakery-web-${project.version}.war</Set>
+            </New>
+          </Item>
+          <Item>
+            <New class="org.eclipse.jetty.ee11.maven.plugin.MavenWebAppContext">
+              <Set name="contextPath">/</Set>
+              <Set name="war">${settings.localRepository}/org/citrusframework/samples/citrus-bakery-report/${project.version}/citrus-bakery-report-${project.version}.war</Set>
             </New>
           </Item>
         </Array>
