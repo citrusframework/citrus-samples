@@ -49,7 +49,7 @@
     </property>
   </bean>
 
-  <bean id="exceptionResolver" class="org.springframework.ws.soap.server.endpoint.SoapFaultMappingExceptionResolver"
+  <bean id="exceptionResolver" class="org.citrusframework.samples.showcases.bookstore.endpoint.UnwrappingSoapFaultMappingExceptionResolver"
         p:defaultFault="{http://www.consol.com/citrus/samples/errorcodes}CITRUS:1000">
     <property name="exceptionMappings">
       <value>
