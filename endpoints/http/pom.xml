@@ -19,6 +19,7 @@
     <module>form-data</module>
     <module>query-param</module>
     <module>static-response</module>
+    <module>binary</module>
     <module>https</module>
     <module>load-test</module>
   </modules>
