@@ -41,6 +41,7 @@ The sample covers:
 
 - `testHttpServerBinary` — octet-stream payload containing NUL, 0xFF and a literal `${notAVariable}` placeholder, sent and received unchanged in both directions.
 - `testCustomMediaTypeAndEncoding` — custom `application/custom` media type with different byte encodings for request (UTF-8) and response (latin1).
+- `testHttpServerBinaryGroovy` — same octet-stream scenario as `testHttpServerBinary`, expressed in the Groovy DSL (Java DSL builders).
 
 ### Sending a file/resource instead of a byte[]
 
@@ -55,7 +56,14 @@ On Citrus versions containing the fix for issue #2188, a resource can be sent di
 
 `Resources` accepts classpath and file system locations, a `java.io.File`, a URL or a `byte[]`. Note: this resource variant needs the #2188 fix and therefore does **not** work with Citrus 5.2.1 (the version this sample is pinned to); on 5.2.1 the send fails with `No HttpMessageConverter for ... Resources$ClasspathResource`. Use the `byte[]` variant above on 5.2.1, or read the file into a `byte[]` yourself.
 
-There is no XML/YAML variant for this scenario: declarative tests define text bodies, while delivering raw `byte[]` payloads is a Java DSL feature.
+The same octet-stream scenario is also provided as a Groovy variant (`testHttpServerBinaryGroovy`), because Groovy tests use the Java DSL builders and can therefore pass a `byte[]` payload unchanged.
+
+There is no XML/YAML variant for this scenario on Citrus 5.2.1. Both declarative DSLs were tried and fail before the bytes reach the wire:
+
+- With a `body.resource` pointing at a binary file and `type: BINARY`, the send side delivers the correct bytes, but the receive-side validation compares the expected payload as text (Resource object stringified) instead of raw bytes: `Validation failed - message payload not equal at position 1 expected 'ClasspathResource[...', but was '[36, 38, 37, 33, 33, 36, ...'`.
+- With inline `body.data` text, the payload always goes through Citrus variable replacement first, so a literal `${notAVariable}` fails with `Unknown variable 'notAVariable'`. Inline text also cannot represent NUL or 0xFF bytes.
+
+An XML/YAML variant can be added once a Citrus release containing the resource/binary fix (issue #2188) is used; this is tracked together with the resource variant in https://github.com/citrusframework/citrus-samples/issues/149.
 
 Run
 ---------
@@ -90,7 +98,7 @@ Further information
 ---------
 
 For more information on Citrus see [www.citrusframework.org][2], including
-a complete [reference manual][3].
+a complete [reference manual][3] and its [HTTP endpoint chapter][4].
 
  [1]: https://citrusframework.org/img/brand-logo.png "Citrus"
  [2]: https://citrusframework.org
@@ -102,7 +110,7 @@ a complete [reference manual][3].
 - **Purpose:** Deliver fixed raw byte[] HTTP responses unchanged.
 - **Modules:** `citrus-http`.
 - **Runtime:** TestNG (`testng`).
-- **DSLs:** Java.
+- **DSLs:** Java, Groovy.
 - **Prerequisites:** JDK 21+ and Maven 3.9+ for a copied Maven sample.
 
 Run from the repository root:

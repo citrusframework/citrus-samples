@@ -22,6 +22,8 @@ import java.nio.charset.StandardCharsets;
 
 import org.apache.hc.core5.http.ContentType;
 import org.citrusframework.annotations.CitrusTest;
+import org.citrusframework.annotations.CitrusTestSource;
+import org.citrusframework.api.common.TestLoader;
 import org.citrusframework.dsl.TestActionSupport;
 import org.citrusframework.http.client.HttpClient;
 import org.citrusframework.http.server.HttpServer;
@@ -136,6 +138,12 @@ public class HttpServerBinaryIT extends TestNGCitrusSpringSupport implements Tes
             .message(new DefaultMessage(binaryDataLatin1))
             .type(MessageType.BINARY)
             .contentType(MEDIA_TYPE_APPLICATION_CUSTOM));
+    }
+
+    @Test
+    @CitrusTestSource(type = TestLoader.GROOVY, sources = {
+            "classpath:org/citrusframework/samples/endpoints/http/binary/http-server-binary.citrus.groovy" })
+    public void testHttpServerBinaryGroovy() {
     }
 
 }
