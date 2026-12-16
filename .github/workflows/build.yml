@@ -95,3 +95,103 @@ jobs:
         run: ./mvnw --no-transfer-progress -f apps/todo-app/pom.xml install -DskipTests
       - name: Verify ${{ matrix.group }} samples
         run: ./mvnw --no-transfer-progress -f ${{ matrix.group }}/pom.xml verify -Dsystem.under.test.mode=embedded
+
+  jbang:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dsl: [java, xml, yaml, groovy, feature]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - name: Setup JBang
+        uses: jbangdev/setup-jbang@v0.1.1
+      - name: Trust Citrus and Camel JBang catalogs
+        run: |
+          jbang trust add https://github.com/citrusframework/citrus/
+          jbang trust add https://github.com/apache/camel/
+      - name: Print resolved JBang versions
+        run: |
+          jbang citrus@citrusframework/citrus --version
+          jbang camel@apache/camel --version
+      - name: Run ${{ matrix.dsl }} JBang samples
+        run: |
+          set -euo pipefail
+          entries=()
+          case "${{ matrix.dsl }}" in
+            java)
+              entries=(
+                "aws AwsS3ConsumerTest.java"
+                "kafka KafkaConsumerTest.java"
+                "knative KnativeSourceTest.java"
+                "mqtt MqttCamelTest.java"
+                "openapi/client OpenApiClientTest.java"
+                "openapi/server PetstoreTest.java"
+                "platform-http PlatformHttpServerTest.java"
+                "postgresql HttpToPostgreSQLTest.java"
+              )
+              ;;
+            xml)
+              entries=(
+                "aws aws-s3-consumer.citrus.it.xml"
+                "kafka kafka-consumer.citrus.it.xml"
+                "knative knative-source.citrus.it.xml"
+                "mqtt mqtt-camel.citrus.it.xml"
+                "openapi/client open-api-client.citrus.it.xml"
+                "openapi/server petstore.citrus.it.xml"
+                "platform-http platform-http-server.citrus.it.xml"
+                "postgresql http-to-postgresql.citrus.it.xml"
+              )
+              ;;
+            yaml)
+              entries=(
+                "aws aws-s3-consumer.citrus.it.yaml"
+                "kafka kafka-consumer.citrus.it.yaml"
+                "knative knative-source.citrus.it.yaml"
+                "mqtt mqtt-camel.citrus.it.yaml"
+                "openapi/client open-api-client.citrus.it.yaml"
+                "openapi/server petstore.citrus.it.yaml"
+                "platform-http platform-http-server.citrus.it.yaml"
+                "postgresql http-to-postgresql.citrus.it.yaml"
+              )
+              ;;
+            groovy)
+              entries=(
+                "aws aws-s3-consumer.citrus.groovy"
+                "kafka kafka-consumer.citrus.groovy"
+                "knative knative-source.citrus.groovy"
+                "mqtt mqtt-camel.citrus.groovy"
+                "openapi/client open-api-client.citrus.groovy"
+                "openapi/server petstore.citrus.groovy"
+                "platform-http platform-http-server.citrus.groovy"
+                "postgresql http-to-postgresql.citrus.groovy"
+              )
+              ;;
+            feature)
+              entries=(
+                "aws aws-s3-consumer.feature"
+                "kafka kafka-consumer.feature"
+                "openapi/server petstore.feature"
+                "platform-http platform-http-server.feature"
+                "postgresql http-to-postgresql.feature"
+              )
+              ;;
+            *)
+              echo "Unknown DSL: ${{ matrix.dsl }}" >&2
+              exit 1
+              ;;
+          esac
+
+          for entry in "${entries[@]}"; do
+            read -r dir file <<< "${entry}"
+            echo "::group::${dir}/${file}"
+            (cd "jbang/${dir}" && jbang citrus@citrusframework/citrus run "${file}")
+            echo "::endgroup::"
+          done
