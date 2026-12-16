@@ -49,4 +49,4 @@ Each leaf README lists the exact files and commands for that sample. Run samples
 
 ## Versions
 
-The samples pin Citrus `5.2.1` and Apache Camel `4.23.0` in their local property files. The PostgreSQL sample uses the PostgreSQL driver `42.7.3`.
+The samples pin Citrus `5.2.1` in their local `jbang.properties` files. Apache Camel `4.23.0` is pinned explicitly only in the AWS and MQTT samples; the other samples rely on Camel obtained through Citrus `5.2.1` and the Camel JBang catalog resolved at runtime. The PostgreSQL sample uses the PostgreSQL driver `42.7.3`.
