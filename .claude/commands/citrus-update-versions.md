@@ -1,6 +1,6 @@
 # Update Citrus Versions
 
-Update dependency and plugin versions in all Maven pom.xml files in this repository to align with a specific Citrus release.
+Update dependency and plugin versions in all Maven pom.xml files and non-Maven sample configuration in this repository to align with a specific Citrus release.
 
 ## Arguments
 
@@ -36,6 +36,11 @@ The input `$ARGUMENTS` is the Citrus release version (e.g. `4.11.0`). It MUST be
 6. **Update non-Maven version references.** After updating all pom.xml files:
    - Update `citrusVersion` in `build-tools/gradle/gradle.properties` to `$ARGUMENTS`.
    - Update the Citrus version reference in the root `README.md` (e.g. "Citrus 5.1.0 projects" → "Citrus $ARGUMENTS projects").
+   - Update dependency versions in all `jbang/**` property files (`jbang.properties`, `citrus-application.properties`, and `application.properties`):
+     - Update every versioned `org.citrusframework:*` dependency to `$ARGUMENTS`.
+     - Update every versioned `org.apache.camel:*` dependency to the Apache Camel version from the Citrus release POM (the `apache.camel.version` property, or the equivalent Camel version property extracted in step 1).
+     - For any other explicitly versioned dependency, use the matching version property from the Citrus release POM when one exists (for example `org.postgresql:postgresql` uses `postgresql.version`). Apply the same Preserved, Outdated, Newer, and Same rules from step 3, and leave unversioned dependency entries unchanged.
+     - Update the `## Versions` section in `jbang/README.md` to match the new Citrus, Camel, and explicitly pinned dependency versions.
 
 7. **Report results.** Print a summary:
    - A table of all updated versions: property name, old version → new version.
@@ -48,10 +53,11 @@ The input `$ARGUMENTS` is the Citrus release version (e.g. `4.11.0`). It MUST be
    - Apply the necessary code fixes (e.g. updated header names, renamed APIs, changed method signatures).
    - Re-run the `verify` command and repeat until the build succeeds.
    - Report all code fixes applied as a separate "Build fixes" section in the summary.
+   - If any `jbang/**` files changed during the version update, also verify the JBang samples with JBang (see the `jbang` job in `.github/workflows/build.yml` for the exact sample and DSL file mappings). Run samples sequentially because several bind fixed ports, and note that container-backed samples require Docker. Fix any version-related failures and rerun before reporting.
 
 ## Important
 
-- Only update version properties in `<properties>` blocks. Do not change hardcoded version strings elsewhere unless they correspond to a property you are updating.
+- In Maven POMs, only update version properties in `<properties>` blocks. In the non-Maven files listed in step 6, update only the dependency and version references described there.
 - Do NOT downgrade versions — if this repo has a newer version, leave it and report it.
 - Do NOT commit changes — just make the edits, verify the build, and report. The user will review and commit.
 - The `<citrus.version>` property should always be set to `$ARGUMENTS`.
