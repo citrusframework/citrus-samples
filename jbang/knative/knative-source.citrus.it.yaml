@@ -1,4 +1,4 @@
-name: timer-source-test
+name: knative-source-test
 description: Sample test in YAML
 variables:
   - name: timer.message
