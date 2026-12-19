@@ -38,6 +38,7 @@ nb-configuration.xml
 .citrus-jbang/
 .yaks-jbang
 .camel-jbang/
+.camel-jbang-run/
 
 # Claude Code
 settings.local.json
